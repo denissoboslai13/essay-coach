@@ -106,16 +106,14 @@ export default function Privacy({ me, onDeleted }) {
         <h3>Who else sees it</h3>
         <ul>
           <li>
-            <strong>Anthropic</strong> (the company behind the Claude AI) receives the text of your essay to write the
-            feedback. It does not get your name or email. Anthropic does not use this data to train its models and
-            deletes it after a limited time. See{" "}
-            <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noreferrer">
-              Anthropic's privacy policy
+            <strong>Google (Gemini API)</strong> receives the text of your essay to write the feedback, and also
+            handles sign-in. Your name and email are not sent with the essay text. Note that when Essay Coach runs on
+            the Gemini API free tier, Google may use submitted prompts to improve its models (paid API tiers do not).
+            See{" "}
+            <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noreferrer">
+              Google's Gemini API terms
             </a>
             .
-          </li>
-          <li>
-            <strong>Google</strong> handles the sign-in.
           </li>
           <li>
             <strong>Cloudflare</strong> passes the connection to the server and provides HTTPS.

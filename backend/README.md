@@ -1,6 +1,6 @@
 # Essay Coach – backend
 
-FastAPI + SQLite (SQLModel) + Anthropic SDK. Google sign-in, invite-only registration, daily and monthly cost limits.
+FastAPI + SQLite (SQLModel) + Google GenAI SDK. Google sign-in, invite-only registration, daily and monthly cost limits.
 
 ## Setup
 
@@ -9,7 +9,7 @@ cd backend
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-copy .env.example .env   # then put your key into ANTHROPIC_API_KEY
+copy .env.example .env   # then put your key into GEMINI_API_KEY
 ```
 
 `LOCAL_MODE=true` (the default in `.env.example`): no login, one built-in local account, no daily limits.

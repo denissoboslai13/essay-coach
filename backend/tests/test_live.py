@@ -1,6 +1,6 @@
 """Checks against the real AI using the fixture essay with known errors.
 
-Skipped unless ANTHROPIC_API_KEY is set. Each run costs a few API calls.
+Skipped unless GEMINI_API_KEY is set. Each run costs a few API calls.
 Run with:  pytest tests/test_live.py -s
 """
 
@@ -18,15 +18,15 @@ from app.services.feedback import generate_explanation, generate_feedback
 
 FIXTURE = json.loads((Path(__file__).parent / "fixtures" / "film_evening.json").read_text(encoding="utf-8"))
 
-pytestmark = pytest.mark.skipif(not get_settings().anthropic_api_key, reason="ANTHROPIC_API_KEY not set")
+pytestmark = pytest.mark.skipif(not get_settings().gemini_api_key, reason="GEMINI_API_KEY not set")
 
 
 class LiveAI:
-    """The real provider with ANTHROPIC_MODEL, without limits or usage logging.
-    To try another model: ANTHROPIC_MODEL=claude-haiku-5-5 pytest tests/test_live.py -s"""
+    """The real provider with GEMINI_MODEL, without limits or usage logging.
+    To try another model: GEMINI_MODEL=gemini-4-hydrogen pytest tests/test_live.py -s"""
 
     def generate(self, *, system, user, output):
-        return get_provider().generate(system=system, user=user, output=output, model=get_settings().anthropic_model).output
+        return get_provider().generate(system=system, user=user, output=output, model=get_settings().gemini_model).output
 
 
 def review(text: str, modifiers: Modifiers = Modifiers()) -> AIFeedback:

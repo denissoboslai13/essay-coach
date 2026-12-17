@@ -1,6 +1,6 @@
 """End-to-end checks of the revise loop against the real AI, through the API.
 
-Skipped unless ANTHROPIC_API_KEY is set. A full run costs roughly 10-15 API calls.
+Skipped unless GEMINI_API_KEY is set. A full run costs roughly 10-15 API calls.
 Run with:  pytest tests/test_live_loop.py -s
 """
 
@@ -15,7 +15,7 @@ from app.config import get_settings
 
 FIXTURE = json.loads((Path(__file__).parent / "fixtures" / "film_evening.json").read_text(encoding="utf-8"))
 
-pytestmark = pytest.mark.skipif(not get_settings().anthropic_api_key, reason="ANTHROPIC_API_KEY not set")
+pytestmark = pytest.mark.skipif(not get_settings().gemini_api_key, reason="GEMINI_API_KEY not set")
 
 # What a learner would change for each known error: (key passage, wrong text, fixed text).
 # The last two are not in the key, but are real problems the AI tends to flag.

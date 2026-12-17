@@ -95,5 +95,5 @@ docker compose -f docker-compose.yml -f docker-compose.server.yml start essay-co
 
 ## Before going public
 
-- Set a spend limit in the Anthropic Console, as a second line of defence behind `MONTHLY_BUDGET_USD`.
+- Set a budget alert / spend limit in Google Cloud Billing (when using Pay-as-you-go), as a second line of defence behind `MONTHLY_BUDGET_USD`.
 - Set up the off-server copy of `backups/` (see Backups).

@@ -22,13 +22,16 @@ from app.models import UsageLog, User, utcnow
 
 T = TypeVar("T", bound=BaseModel)
 
-# USD per million tokens (input, output), from Anthropic's price list (checked 2026-11).
-# Haiku costs more above 100K input tokens, which essays here never reach.
+# USD per million tokens (input, output), from Google Gemini API standard price list (checked 2026-12).
+# Free tier calls cost $0, but tracking standard rates keeps the monthly budget guardrail active for paid tiers.
 PRICES = {
-    "claude-haiku-5-5": (0.10, 0.50),
-    "claude-sonnet-5-5": (2.00, 10.00),
-    "claude-opus-5-5": (4.00, 20.00),
-    "claude-fable-5-1": (10.00, 50.00),
+    "gemini-3.5-flash-lite": (0.10, 0.40),
+    "gemini-3.6-flash": (1.50, 7.50),
+    "gemini-3.8-flash": (1.50, 7.50),
+    "gemini-4-hydrogen": (1.50, 7.50),
+    "gemini-3.1-pro": (2.00, 12.00),
+    "gemini-4-neon": (3.00, 15.00),
+    "gemini-4-carbon": (4.00, 20.00),
 }
 # Unknown model: assume the most expensive one, so the budget errs on the safe side
 FALLBACK_PRICE = max(PRICES.values())
@@ -47,7 +50,7 @@ def cost_usd(model: str, input_tokens: int, output_tokens: int) -> float:
 
 def model_for(user: User) -> str:
     settings = get_settings()
-    return (settings.anthropic_admin_model if user.is_admin else "") or settings.anthropic_model
+    return (settings.gemini_admin_model if user.is_admin else "") or settings.gemini_model
 
 
 def daily_limit(kind: str) -> int:

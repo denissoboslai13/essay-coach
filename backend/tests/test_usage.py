@@ -16,8 +16,8 @@ def settings(monkeypatch):
     """Settings with known models and limits; `monkeypatch` restores them after the test."""
     s = get_settings()
     for name, value in {
-        "anthropic_model": "claude-haiku-5-5",
-        "anthropic_admin_model": "claude-sonnet-5-5",
+        "gemini_model": "gemini-3.8-flash",
+        "gemini_admin_model": "gemini-4-hydrogen",
         "daily_reviews_per_user": 2,
         "daily_disputes_per_user": 1,
         "monthly_budget_usd": 10.0,
@@ -40,8 +40,8 @@ def logs(engine) -> list[UsageLog]:
 
 
 def test_cost_uses_model_price():
-    # Haiku 5.5: $0.10 in / $0.50 out per million tokens
-    assert cost_usd("claude-haiku-5-5", 1_000_000, 1_000_000) == pytest.approx(0.60)
+    # Gemini 3.5 Flash-Lite: $0.10 in / $0.40 out per million tokens
+    assert cost_usd("gemini-3.5-flash-lite", 1_000_000, 1_000_000) == pytest.approx(0.50)
     # Unknown models are priced as the most expensive one
     assert cost_usd("some-new-model", 1_000_000, 0) == pytest.approx(FALLBACK_PRICE[0])
 
@@ -52,9 +52,9 @@ def test_every_ai_call_is_logged(client, provider, engine, settings):
     review(client, review_essay)
 
     [log] = logs(engine)
-    assert (log.kind, log.model) == ("review", "claude-haiku-5-5")
+    assert (log.kind, log.model) == ("review", "gemini-3.8-flash")
     assert (log.input_tokens, log.output_tokens) == (FAKE_INPUT_TOKENS, FAKE_OUTPUT_TOKENS)
-    assert log.cost_usd == pytest.approx(cost_usd("claude-haiku-5-5", FAKE_INPUT_TOKENS, FAKE_OUTPUT_TOKENS))
+    assert log.cost_usd == pytest.approx(cost_usd("gemini-3.8-flash", FAKE_INPUT_TOKENS, FAKE_OUTPUT_TOKENS))
 
 
 def test_leak_retry_is_one_action(client, provider, engine, settings):
@@ -141,7 +141,7 @@ def test_admin_has_no_daily_limit_and_own_model(make_client, provider, settings)
     provider.responses += [make_feedback(1)] * 3
     for _ in range(3):
         assert review(admin, essay_id).status_code == 200
-    assert {c["model"] for c in provider.calls} == {"claude-sonnet-5-5"}
+    assert {c["model"] for c in provider.calls} == {"gemini-4-hydrogen"}
     assert admin.get("/auth/me").json()["quota"]["reviews_left"] is None
 
 

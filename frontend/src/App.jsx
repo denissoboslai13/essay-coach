@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getMe, logout } from "./api.js";
+import { getAuthConfig, getMe, logout } from "./api.js";
 import Login from "./components/Login.jsx";
 import Privacy from "./components/Privacy.jsx";
 import Setup from "./components/Setup.jsx";
@@ -21,6 +21,7 @@ export default function App() {
   // The essay created on the backend: { id, topic, modifiers, ... }
   const [essay, setEssay] = useState(null);
   const [privacy, setPrivacy] = useState(onPrivacyPage);
+  const [contact, setContact] = useState("");
 
   // Re-read the user after anything that uses up the daily quota
   const refreshMe = () =>
@@ -32,6 +33,9 @@ export default function App() {
     getMe()
       .then(setMe)
       .catch(() => setMe(null));
+    getAuthConfig()
+      .then((c) => setContact(c.privacy_contact || ""))
+      .catch(() => {});
     const onHashChange = () => setPrivacy(onPrivacyPage());
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
@@ -83,7 +87,7 @@ export default function App() {
             <Login onLogin={setMe} />
           ) : essay ? (
             <>
-              <Writer key={essay.id} essay={essay} onUsage={refreshMe} />
+              <Writer key={essay.id} essay={essay} onUsage={refreshMe} contact={contact} />
               <div className="footer">
                 <button onClick={() => setEssay(null)}>&larr; New essay</button>
               </div>

@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -8,11 +9,14 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    anthropic_api_key: str = ""
-    # Model for regular users, and for admins (empty = same as regular users)
-    anthropic_model: str = "claude-sonnet-5-5"
-    anthropic_admin_model: str = ""
-    anthropic_effort: str = "medium"
+    gemini_api_key: str = Field(default="", validation_alias=AliasChoices("GEMINI_API_KEY", "GOOGLE_API_KEY"))
+    # Model for regular users, for admins (empty = same as regular users),
+    # and fallback when the primary model is unavailable (503/504 high demand; empty = no fallback)
+    gemini_model: str = "gemini-3.8-flash"
+    gemini_admin_model: str = "gemini-4-hydrogen"
+    gemini_fallback_model: str = "gemini-3.5-flash-lite"
+    # Thinking level: minimal | low | medium | high (empty = model default)
+    gemini_thinking_level: str = "medium"
 
     database_url: str = "sqlite:///./essay_coach.db"
     cors_origins: str = "http://localhost:5173"
